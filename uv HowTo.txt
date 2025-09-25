@@ -1,0 +1,83 @@
+# ============================================================
+# 🚀 Hands-On Guide: Using uv for Python Projects
+# ============================================================
+# uv is a fast package & project manager for Python.
+# It replaces pip, venv, pip-tools, pipx, and even parts of poetry.
+# ============================================================
+
+# ---------------------------------
+# 1️⃣ Initialize a new project
+# ---------------------------------
+uv init my_project      # Create a new Python project in "my_project"
+cd my_project           # Enter project folder
+
+# Project structure will look like:
+# my_project/
+# ├── pyproject.toml        # Project metadata & dependencies
+# └── src/my_project/__init__.py
+
+
+# ---------------------------------
+# 2️⃣ Add dependencies
+# ---------------------------------
+uv add requests pandas   # Add "requests" and "pandas" as project dependencies
+# This updates pyproject.toml, creates uv.lock, and installs into .venv/
+
+
+# ---------------------------------
+# 3️⃣ Run your code
+# ---------------------------------
+uv run python            # Start Python REPL inside the project’s virtual env
+uv run src/my_project/__init__.py   # Run a Python script in the project env
+
+
+# ---------------------------------
+# 4️⃣ Try dependencies temporarily
+# ---------------------------------
+uv run --with rich python -c "import rich; print(rich.__version__)"
+# The "rich" library will be available for this run only
+# It won’t be saved to pyproject.toml or uv.lock
+
+
+# ---------------------------------
+# 5️⃣ Sync environment (on new machine or after git clone)
+# ---------------------------------
+uv sync                  # Install exactly what is in uv.lock
+# Useful when teammates or CI need the same environment
+
+
+# ---------------------------------
+# 6️⃣ Run CLI tools (like pipx)
+# ---------------------------------
+uvx ruff check .         # Run ruff without global install
+uvx black src/           # Run black without global install
+
+
+# ---------------------------------
+# 7️⃣ Manage Python versions
+# ---------------------------------
+uv python list           # List Python versions (installed + available)
+uv python install 3.12   # Install Python 3.12
+uv python uninstall 3.9  # Remove Python 3.9 (if installed by uv)
+uv run --python 3.11 script.py   # Run script with specific Python version
+
+
+# ============================================================
+# ✅ Summary of Core Commands
+# ============================================================
+# Project setup:         uv init my_project
+# Add dependencies:      uv add requests pandas
+# Run code:              uv run src/my_project/app.py
+# Temporary deps:        uv run --with rich python
+# Sync environment:      uv sync
+# Run external tools:    uvx black src/
+# List Pythons:          uv python list
+# Install Python:        uv python install 3.12
+# Uninstall Python:      uv python uninstall 3.9
+# ============================================================
+
+
+
+
+
+
